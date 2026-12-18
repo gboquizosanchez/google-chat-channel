@@ -1,0 +1,20 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 9
+    phpVersion:
+        min: 80200
+        max: 80599
+
+    paths:
+        - src
+
+    ignoreErrors:
+        # Filament is an optional integration, not a hard dependency.
+        -
+            identifier: class.notFound
+            path: src/Services/FilamentIntegrationService.php
+        -
+            identifier: throws.notThrowable
+            path: src/Services/FilamentIntegrationService.php
