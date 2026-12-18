@@ -10,7 +10,7 @@ use Monolog\Level;
 final class CriticalLogLevelValidator implements LogLevelValidatorInterface
 {
     /** @var array<int, Level> */
-    private const array ALLOWED_LEVELS = [
+    private const ALLOWED_LEVELS = [
         Level::Emergency,
         Level::Critical,
         Level::Error,

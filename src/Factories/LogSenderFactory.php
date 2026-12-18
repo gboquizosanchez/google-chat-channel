@@ -17,8 +17,7 @@ final readonly class LogSenderFactory implements LogSenderFactoryInterface
         private ConfigurationService $config,
         private CriticalLogLevelValidator $validator,
         private GoogleChatMessageFormatter $formatter,
-    ) {
-    }
+    ) {}
 
     public function create(string $url): LogSender
     {

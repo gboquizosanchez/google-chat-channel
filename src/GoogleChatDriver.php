@@ -11,8 +11,7 @@ final readonly class GoogleChatDriver
 {
     public function __construct(
         private ConfigurationService $config,
-    ) {
-    }
+    ) {}
 
     public function __invoke(): Logger
     {

@@ -4,23 +4,27 @@ declare(strict_types=1);
 
 namespace Boquizo\GoogleChatChannel\Services;
 
-use Error;
-use Exception;
+use Throwable;
 
 final readonly class ExceptionFormatterService
 {
     public function __construct(
         private ConfigurationService $config
-    ) {
-    }
+    ) {}
 
+    /**
+     * @param array<string, mixed> $context
+     * @return array<string, mixed>|null
+     */
     public function createSection(array $context): ?array
     {
-        if (! isset($context['exception']) || $this->config->shouldIgnoreExceptions()) {
+        $exception = $context['exception'] ?? null;
+
+        if (! $exception instanceof Throwable || $this->config->shouldIgnoreExceptions()) {
             return null;
         }
 
-        $exceptionDetails = $this->formatException($context['exception']);
+        $exceptionDetails = $this->formatException($exception);
 
         return [
             'widgets' => [
@@ -33,7 +37,7 @@ final readonly class ExceptionFormatterService
         ];
     }
 
-    private function formatException(Exception|Error $exception): string
+    private function formatException(Throwable $exception): string
     {
         return sprintf(
             "<b>File:</b> %s:%d\n<b>Trace:</b> %s",

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Boquizo\GoogleChatChannel\Services;
 
 use Illuminate\Support\Facades\Config;
+use InvalidArgumentException;
+use Monolog\Level;
 
 final class ConfigurationService
 {
@@ -43,9 +45,19 @@ final class ConfigurationService
         return Config::string('logging.channels.google_chat.url', '');
     }
 
-    public function getGoogleChatLevel(): string
+    public function getGoogleChatLevel(): Level
     {
-        return Config::string('logging.channels.google_chat.level', 'error');
+        $name = Config::string('logging.channels.google_chat.level', 'error');
+
+        foreach (Level::cases() as $level) {
+            if (strcasecmp($level->name, $name) === 0) {
+                return $level;
+            }
+        }
+
+        throw new InvalidArgumentException(
+            sprintf('Invalid Google Chat log level "%s".', $name),
+        );
     }
 
     public function getFilamentLogViewerDriver(): string
@@ -58,6 +70,7 @@ final class ConfigurationService
         return Config::string('filament-log-viewer.resource.slug', 'log-viewer');
     }
 
+    /** @return array<array-key, mixed> */
     public function getStackChannels(): array
     {
         return Config::array('logging.channels.stack.channels', []);

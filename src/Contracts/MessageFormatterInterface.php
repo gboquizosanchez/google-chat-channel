@@ -8,5 +8,6 @@ use Monolog\LogRecord;
 
 interface MessageFormatterInterface
 {
+    /** @return array<string, mixed> */
     public function format(LogRecord $record): array;
 }

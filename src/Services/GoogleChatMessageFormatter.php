@@ -10,8 +10,8 @@ use Monolog\LogRecord;
 
 final readonly class GoogleChatMessageFormatter implements MessageFormatterInterface
 {
-    /** @var array<string, string> */
-    private const array LEVEL_EMOJIS = [
+    /** @var array<int, string> */
+    private const LEVEL_EMOJIS = [
         Level::Emergency->value => '🐞',
         Level::Critical->value => '💔',
         Level::Error->value => '❌',
@@ -22,9 +22,9 @@ final readonly class GoogleChatMessageFormatter implements MessageFormatterInter
         private ExceptionFormatterService $exceptionFormatter,
         private ContextFormatterService $contextFormatter,
         private FilamentIntegrationService $filamentService,
-    ) {
-    }
+    ) {}
 
+    /** @return array<string, mixed> */
     public function format(LogRecord $record): array
     {
         return [
@@ -40,11 +40,12 @@ final readonly class GoogleChatMessageFormatter implements MessageFormatterInter
         ];
     }
 
+    /** @return list<array<string, mixed>> */
     private function getOptionalSections(LogRecord $record): array
     {
         $sections = [
             $this->exceptionFormatter->createSection($record->context),
-            $this->contextFormatter->createSection($record->context)
+            $this->contextFormatter->createSection($record->context),
         ];
 
         if ($this->filamentService->shouldShowButton()) {
@@ -54,6 +55,7 @@ final readonly class GoogleChatMessageFormatter implements MessageFormatterInter
         return array_values(array_filter($sections));
     }
 
+    /** @return array<string, mixed> */
     private function createMessageSection(string $message): array
     {
         return [
@@ -65,6 +67,7 @@ final readonly class GoogleChatMessageFormatter implements MessageFormatterInter
         ];
     }
 
+    /** @return array<string, string> */
     private function createHeader(LogRecord $record): array
     {
         return [

@@ -10,9 +10,12 @@ final readonly class ContextFormatterService
 {
     public function __construct(
         private ConfigurationService $config
-    ) {
-    }
+    ) {}
 
+    /**
+     * @param array<string, mixed> $context
+     * @return array<string, mixed>|null
+     */
     public function createSection(array $context): ?array
     {
         if ($this->config->shouldIgnoreContexts()) {
@@ -37,6 +40,10 @@ final readonly class ContextFormatterService
         ];
     }
 
+    /**
+     * @param array<string, mixed> $context
+     * @return array<string, mixed>
+     */
     private function removeException(array $context): array
     {
         unset($context['exception']);
@@ -44,6 +51,7 @@ final readonly class ContextFormatterService
         return $context;
     }
 
+    /** @param array<string, mixed> $context */
     private function encodeContext(array $context): string
     {
         try {

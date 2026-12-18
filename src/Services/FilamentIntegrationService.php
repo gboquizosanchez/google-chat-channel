@@ -12,8 +12,7 @@ final readonly class FilamentIntegrationService
 {
     public function __construct(
         private ConfigurationService $config
-    ) {
-    }
+    ) {}
 
     public function shouldShowButton(): bool
     {
@@ -23,6 +22,7 @@ final readonly class FilamentIntegrationService
             && $this->hasStackDriverWithDaily();
     }
 
+    /** @return array<string, mixed> */
     public function createButtonSection(): array
     {
         try {

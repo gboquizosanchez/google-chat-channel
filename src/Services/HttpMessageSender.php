@@ -17,9 +17,9 @@ final readonly class HttpMessageSender implements MessageSenderInterface
     public function __construct(
         private string $url,
         private ConfigurationService $config
-    ) {
-    }
+    ) {}
 
+    /** @param array<string, mixed> $message */
     public function send(array $message): void
     {
         if ($this->config->isQueueEnabled()) {
@@ -29,11 +29,13 @@ final readonly class HttpMessageSender implements MessageSenderInterface
         }
     }
 
+    /** @param array<string, mixed> $message */
     private function sendQueued(array $message): void
     {
         dispatch(new SendGoogleChatNotification($this->url, $message));
     }
 
+    /** @param array<string, mixed> $message */
     private function sendDirect(array $message): void
     {
         try {
@@ -46,6 +48,6 @@ final readonly class HttpMessageSender implements MessageSenderInterface
     private function registerIntoEmergencyLog(Exception $e): void
     {
         Log::channel('emergency')
-            ->error('Google Chat notification failed: '.$e->getMessage());
+            ->error('Google Chat notification failed: ' . $e->getMessage());
     }
 }

@@ -18,6 +18,7 @@ final class SendGoogleChatNotification implements ShouldQueue
     use Queueable;
     use SerializesModels;
 
+    /** @param array<string, mixed> $message */
     public function __construct(
         protected string $url,
         protected array $message,
